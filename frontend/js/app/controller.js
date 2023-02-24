@@ -1,6 +1,6 @@
 const Backbone = require('backbone');
-const Cache    = require('./cache');
-const Tokens   = require('./tokens');
+const Cache = require('./cache');
+const Tokens = require('./tokens');
 
 module.exports = {
 
@@ -45,7 +45,7 @@ module.exports = {
 	showUserForm: function (model) {
 		if (Cache.User.isAdmin()) {
 			require(['./main', './user/form'], function (App, View) {
-				App.UI.showModalDialog(new View({model: model}));
+				App.UI.showModalDialog(new View({ model: model }));
 			});
 		}
 	},
@@ -58,7 +58,7 @@ module.exports = {
 	showUserPermissions: function (model) {
 		if (Cache.User.isAdmin()) {
 			require(['./main', './user/permissions'], function (App, View) {
-				App.UI.showModalDialog(new View({model: model}));
+				App.UI.showModalDialog(new View({ model: model }));
 			});
 		}
 	},
@@ -71,7 +71,7 @@ module.exports = {
 	showUserPasswordForm: function (model) {
 		if (Cache.User.isAdmin() || model.get('id') === Cache.User.get('id')) {
 			require(['./main', './user/password'], function (App, View) {
-				App.UI.showModalDialog(new View({model: model}));
+				App.UI.showModalDialog(new View({ model: model }));
 			});
 		}
 	},
@@ -84,7 +84,7 @@ module.exports = {
 	showUserDeleteConfirm: function (model) {
 		if (Cache.User.isAdmin() && model.get('id') !== Cache.User.get('id')) {
 			require(['./main', './user/delete'], function (App, View) {
-				App.UI.showModalDialog(new View({model: model}));
+				App.UI.showModalDialog(new View({ model: model }));
 			});
 		}
 	},
@@ -122,7 +122,7 @@ module.exports = {
 	showNginxProxyForm: function (model) {
 		if (Cache.User.isAdmin() || Cache.User.canManage('proxy_hosts')) {
 			require(['./main', './nginx/proxy/form'], function (App, View) {
-				App.UI.showModalDialog(new View({model: model}));
+				App.UI.showModalDialog(new View({ model: model }));
 			});
 		}
 	},
@@ -135,7 +135,7 @@ module.exports = {
 	showNginxProxyDeleteConfirm: function (model) {
 		if (Cache.User.isAdmin() || Cache.User.canManage('proxy_hosts')) {
 			require(['./main', './nginx/proxy/delete'], function (App, View) {
-				App.UI.showModalDialog(new View({model: model}));
+				App.UI.showModalDialog(new View({ model: model }));
 			});
 		}
 	},
@@ -161,7 +161,7 @@ module.exports = {
 	showNginxRedirectionForm: function (model) {
 		if (Cache.User.isAdmin() || Cache.User.canManage('redirection_hosts')) {
 			require(['./main', './nginx/redirection/form'], function (App, View) {
-				App.UI.showModalDialog(new View({model: model}));
+				App.UI.showModalDialog(new View({ model: model }));
 			});
 		}
 	},
@@ -174,7 +174,7 @@ module.exports = {
 	showNginxRedirectionDeleteConfirm: function (model) {
 		if (Cache.User.isAdmin() || Cache.User.canManage('redirection_hosts')) {
 			require(['./main', './nginx/redirection/delete'], function (App, View) {
-				App.UI.showModalDialog(new View({model: model}));
+				App.UI.showModalDialog(new View({ model: model }));
 			});
 		}
 	},
@@ -200,7 +200,7 @@ module.exports = {
 	showNginxStreamForm: function (model) {
 		if (Cache.User.isAdmin() || Cache.User.canManage('streams')) {
 			require(['./main', './nginx/stream/form'], function (App, View) {
-				App.UI.showModalDialog(new View({model: model}));
+				App.UI.showModalDialog(new View({ model: model }));
 			});
 		}
 	},
@@ -213,7 +213,7 @@ module.exports = {
 	showNginxStreamDeleteConfirm: function (model) {
 		if (Cache.User.isAdmin() || Cache.User.canManage('streams')) {
 			require(['./main', './nginx/stream/delete'], function (App, View) {
-				App.UI.showModalDialog(new View({model: model}));
+				App.UI.showModalDialog(new View({ model: model }));
 			});
 		}
 	},
@@ -239,7 +239,7 @@ module.exports = {
 	showNginxDeadForm: function (model) {
 		if (Cache.User.isAdmin() || Cache.User.canManage('dead_hosts')) {
 			require(['./main', './nginx/dead/form'], function (App, View) {
-				App.UI.showModalDialog(new View({model: model}));
+				App.UI.showModalDialog(new View({ model: model }));
 			});
 		}
 	},
@@ -252,7 +252,7 @@ module.exports = {
 	showNginxDeadDeleteConfirm: function (model) {
 		if (Cache.User.isAdmin() || Cache.User.canManage('dead_hosts')) {
 			require(['./main', './nginx/dead/delete'], function (App, View) {
-				App.UI.showModalDialog(new View({model: model}));
+				App.UI.showModalDialog(new View({ model: model }));
 			});
 		}
 	},
@@ -265,7 +265,7 @@ module.exports = {
 	 */
 	showHelp: function (title, content) {
 		require(['./main', './help/main'], function (App, View) {
-			App.UI.showModalDialog(new View({title: title, content: content}));
+			App.UI.showModalDialog(new View({ title: title, content: content }));
 		});
 	},
 
@@ -290,7 +290,7 @@ module.exports = {
 	showNginxAccessListForm: function (model) {
 		if (Cache.User.isAdmin() || Cache.User.canManage('access_lists')) {
 			require(['./main', './nginx/access/form'], function (App, View) {
-				App.UI.showModalDialog(new View({model: model}));
+				App.UI.showModalDialog(new View({ model: model }));
 			});
 		}
 	},
@@ -303,7 +303,7 @@ module.exports = {
 	showNginxAccessListDeleteConfirm: function (model) {
 		if (Cache.User.isAdmin() || Cache.User.canManage('access_lists')) {
 			require(['./main', './nginx/access/delete'], function (App, View) {
-				App.UI.showModalDialog(new View({model: model}));
+				App.UI.showModalDialog(new View({ model: model }));
 			});
 		}
 	},
@@ -329,7 +329,7 @@ module.exports = {
 	showNginxCertificateForm: function (model) {
 		if (Cache.User.isAdmin() || Cache.User.canManage('certificates')) {
 			require(['./main', './nginx/certificates/form'], function (App, View) {
-				App.UI.showModalDialog(new View({model: model}));
+				App.UI.showModalDialog(new View({ model: model }));
 			});
 		}
 	},
@@ -342,7 +342,7 @@ module.exports = {
 	showNginxCertificateRenew: function (model) {
 		if (Cache.User.isAdmin() || Cache.User.canManage('certificates')) {
 			require(['./main', './nginx/certificates/renew'], function (App, View) {
-				App.UI.showModalDialog(new View({model: model}));
+				App.UI.showModalDialog(new View({ model: model }));
 			});
 		}
 	},
@@ -355,7 +355,7 @@ module.exports = {
 	showNginxCertificateDeleteConfirm: function (model) {
 		if (Cache.User.isAdmin() || Cache.User.canManage('certificates')) {
 			require(['./main', './nginx/certificates/delete'], function (App, View) {
-				App.UI.showModalDialog(new View({model: model}));
+				App.UI.showModalDialog(new View({ model: model }));
 			});
 		}
 	},
@@ -366,11 +366,11 @@ module.exports = {
 	 * @param model
 	 */
 	showNginxCertificateTestReachability: function (model) {
-	  if (Cache.User.isAdmin() || Cache.User.canManage('certificates')) {
-		require(['./main', './nginx/certificates/test'], function (App, View) {
-		  App.UI.showModalDialog(new View({model: model}));
-		});
-	  }
+		if (Cache.User.isAdmin() || Cache.User.canManage('certificates')) {
+			require(['./main', './nginx/certificates/test'], function (App, View) {
+				App.UI.showModalDialog(new View({ model: model }));
+			});
+		}
 	},
 
 	/**
@@ -396,7 +396,7 @@ module.exports = {
 	showAuditMeta: function (model) {
 		if (Cache.User.isAdmin()) {
 			require(['./main', './audit-log/meta'], function (App, View) {
-				App.UI.showModalDialog(new View({model: model}));
+				App.UI.showModalDialog(new View({ model: model }));
 			});
 		}
 	},
@@ -425,7 +425,96 @@ module.exports = {
 		if (Cache.User.isAdmin()) {
 			if (model.get('id') === 'default-site') {
 				require(['./main', './settings/default-site/main'], function (App, View) {
-					App.UI.showModalDialog(new View({model: model}));
+					App.UI.showModalDialog(new View({ model: model }));
+				});
+			}
+		}
+	},
+
+	/**
+	 * Certificate Delete Confirm
+	 *
+	 * @param model
+	 */
+	showNginxCertificateDeleteConfirm: function (model) {
+		if (Cache.User.isAdmin() || Cache.User.canManage('certificates')) {
+			require(['./main', './nginx/certificates/delete'], function (App, View) {
+				App.UI.showModalDialog(new View({ model: model }));
+			});
+		}
+	},
+
+	/**
+	 * Certificate Test Reachability
+	 *
+	 * @param model
+	 */
+	showNginxCertificateTestReachability: function (model) {
+		if (Cache.User.isAdmin() || Cache.User.canManage('certificates')) {
+			require(['./main', './nginx/certificates/test'], function (App, View) {
+				App.UI.showModalDialog(new View({ model: model }));
+			});
+		}
+	},
+
+	/**
+	 * Audit Log
+	 */
+	showAuditLog: function () {
+		let controller = this;
+		if (Cache.User.isAdmin()) {
+			require(['./main', './audit-log/main'], (App, View) => {
+				controller.navigate('/audit-log');
+				App.UI.showAppContent(new View());
+			});
+		} else {
+			this.showDashboard();
+		}
+	},
+
+	/**
+	 * Audit Log Metadata
+	 *
+	 * @param model
+	 */
+	showAuditMeta: function (model) {
+		if (Cache.User.isAdmin()) {
+			require(['./main', './audit-log/meta'], function (App, View) {
+				App.UI.showModalDialog(new View({ model: model }));
+			});
+		}
+	},
+
+	/**
+	 * Settings
+	 */
+	showSettings: function () {
+		let controller = this;
+		if (Cache.User.isAdmin()) {
+			require(['./main', './settings/main'], (App, View) => {
+				controller.navigate('/settings');
+				App.UI.showAppContent(new View());
+			});
+		} else {
+			this.showDashboard();
+		}
+	},
+
+	/**
+	 * Settings Item Form
+	 *
+	 * @param model
+	 */
+	showSettingForm: function (model) {
+		if (Cache.User.isAdmin()) {
+			if (model.get('id') === 'default-site') {
+				require(['./main', './settings/default-site/main'], function (App, View) {
+					App.UI.showModalDialog(new View({ model: model }));
+				});
+			}
+			if (model.get('id') === 'oidc-config') {
+				require(['./main', './settings/oidc-config/main'], function (App, View) {
+					App.UI.showModalDialog(new View({ model: model }));
 				});
 			}
 		}
